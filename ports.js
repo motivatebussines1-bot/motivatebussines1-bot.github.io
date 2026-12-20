@@ -32,7 +32,7 @@ window.PORTS = [
   {
     title: "Open Doctrine",
     folder: "opendoctrine",
-    porter: "ztriwe_",
+    porter: "",
     featured: false,
     added: "2026-12-20"
   }
