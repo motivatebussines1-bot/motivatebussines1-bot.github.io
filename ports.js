@@ -35,5 +35,12 @@ window.PORTS = [
     porter: "",
     featured: false,
     added: "2026-12-20"
+  },
+    {
+    title: "Genomeia",
+    folder: "genomeia",
+    porter: "",
+    featured: false,
+    added: "2026-12-20"
   }
 ];
