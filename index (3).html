@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ports</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0a0a; --panel: #141414; --line: #2a2a2a;
+    --text: #e8e8e8; --muted: #8a8a8a; --accent: #3d3d3d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  header { display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 26px; font-weight: 700; }
+  #count { color: var(--muted); font-size: 14px; }
+
+  .controls { display: flex; gap: 12px; margin: 32px 0 30px; flex-wrap: wrap; }
+  .controls > * { height: 40px; }
+  #search { flex: 1 1 260px; background: var(--bg); border: 1px solid var(--line); color: var(--text);
+    border-radius: 4px; padding: 0 14px; font: inherit; }
+  #search::placeholder { color: var(--muted); }
+  button, select { font: inherit; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 4px; padding: 0 18px; cursor: pointer; }
+  button:hover, select:hover { border-color: #555; }
+  button.on { background: var(--accent); border-color: var(--accent); font-weight: 600; }
+  :focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+  #search:focus { border-color: #666; outline: none; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 30px; }
+  .card { display: block; color: inherit; text-decoration: none; background: none; border: 0;
+    padding: 0; text-align: left; cursor: default; height: auto; font: inherit; }
+  .card.click { cursor: pointer; }
+  .thumb { aspect-ratio: 205 / 138; border-radius: 6px; overflow: hidden; border: 1px solid var(--line);
+    background: var(--panel); display: grid; place-items: center; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb span { padding: 10px; text-align: center; font-weight: 700; font-size: 20px; line-height: 1.1; }
+  .card.click:hover .thumb { border-color: #666; }
+  .name { margin-top: 14px; }
+  .sub { color: #bdbdbd; margin-top: 4px; min-height: 1.4em; }
+
+  .empty { color: var(--muted); padding: 40px 0; grid-column: 1 / -1; }
+  #more { display: block; margin: 40px auto 0; height: 40px; }
+
+  /* player */
+  #player { position: fixed; inset: 0; z-index: 50; background: #000; display: flex; flex-direction: column; }
+  #player[hidden] { display: none; }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 0 12px; height: 46px; flex: none;
+    background: var(--panel); border-bottom: 1px solid var(--line); }
+  .bar .t { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar button, .bar a button { height: 32px; padding: 0 14px; }
+  #frame { flex: 1; width: 100%; border: 0; background: #000; }
+
+  /* dialogs */
+  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 0; width: min(560px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgba(0,0,0,.7); }
+  .dlg { padding: 24px; display: grid; gap: 14px; }
+  .dlg h2 { margin: 0; font-size: 20px; }
+  .dlg label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; }
+  .dlg input[type=text], .dlg input[type=url], .dlg textarea {
+    background: var(--bg); color: var(--text); border: 1px solid var(--line);
+    border-radius: 4px; padding: 9px 12px; font: inherit; width: 100%; }
+  .dlg textarea { min-height: 70px; resize: vertical; }
+  .dlg .check { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 15px; }
+  .row { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  .row button { height: 38px; }
+  pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+    padding: 12px; overflow-x: auto; font-size: 12.5px; max-height: 220px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 0; }
+  .info-body { white-space: pre-wrap; color: #cfcfcf; }
+  .linkbtn { color: var(--muted); background: none; border: 0; padding: 0; height: auto; font-size: 13px; text-decoration: underline; }
+  footer { margin-top: 60px; display: flex; gap: 16px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ports</h1>
+    <span id="count"></span>
+  </header>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="search by game or porter (press /)" autocomplete="off">
+    <button id="f-all" type="button">all</button>
+    <button id="f-feat" type="button" class="on">featured</button>
+    <select id="sort" aria-label="sort">
+      <option value="featured">featured first</option>
+      <option value="newest">newest</option>
+      <option value="az">A–Z</option>
+      <option value="porter">porter</option>
+    </select>
+    <button id="add" type="button" hidden>+ add port</button>
+  </div>
+
+  <div id="grid" class="grid"></div>
+  <button id="more" type="button" hidden>load more</button>
+
+  <footer>
+    <button id="reset" class="linkbtn" type="button" hidden>remove ports added in this browser</button>
+  </footer>
+</div>
+
+<!-- game player -->
+<div id="player" hidden>
+  <div class="bar">
+    <button id="p-back" type="button">← back</button>
+    <span class="t" id="p-title"></span>
+    <a id="p-tab" href="#" target="_blank" rel="noopener"><button type="button">new tab</button></a>
+    <button id="p-full" type="button">fullscreen</button>
+  </div>
+  <iframe id="frame" title="game"
+    allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; pointer-lock; keyboard-map; cross-origin-isolated"
+    sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-downloads allow-modals"></iframe>
+</div>
+
+<!-- info dialog -->
+<dialog id="info">
+  <div class="dlg">
+    <h2 id="info-title"></h2>
+    <div id="info-porter" class="sub"></div>
+    <div id="info-body" class="info-body"></div>
+    <div class="row">
+      <a id="info-link" href="#" target="_blank" rel="noopener" hidden><button type="button">open</button></a>
+      <button type="button" data-close>close</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- add dialog (admin only) -->
+<dialog id="addDlg">
+  <form class="dlg" method="dialog" id="addForm">
+    <h2>add port</h2>
+    <label>Game title
+      <input type="text" name="title" required>
+    </label>
+    <label>Game folder (name of the folder inside games/)
+      <input type="text" name="folder" placeholder="opendoctrine">
+    </label>
+    <label>Porter
+      <input type="text" name="porter">
+    </label>
+    <label>Cover image (optional, default: games/FOLDER/cover.png)
+      <input type="text" name="image">
+    </label>
+    <label>External link (optional, used when there is no folder)
+      <input type="url" name="url" placeholder="https://">
+    </label>
+    <label>More info (optional)
+      <textarea name="info"></textarea>
+    </label>
+    <label class="check"><input type="checkbox" name="featured" checked> featured</label>
+
+    <p class="hint">Preview shows the port only in this browser. To publish it, upload the game folder to <b>games/</b> and paste the code below into <b>ports.js</b> (or put it in <b>games/FOLDER/game.json</b> without the outer braces' comma).</p>
+    <pre id="snippet"></pre>
+
+    <div class="row">
+      <button type="button" id="copy">copy code</button>
+      <button type="button" id="save">add to preview</button>
+      <button type="button" data-close>close</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="ports.js"></script>
+<script>
+(() => {
+  const PAGE = 20;
+  const LS = "ports.local.v1";
+  const GAMES_DIR = "games";
+  const COVERS = ["cover.png", "cover.jpg", "cover.jpeg", "cover.webp", "thumbnail.png", "thumbnail.jpg", "icon.png"];
+  const $ = id => document.getElementById(id);
+
+  let local = [];
+  try { local = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (e) { local = []; }
+  let discovered = [];
+
+  const state = { q: "", featured: true, sort: "featured", shown: PAGE };
+
+  // ---------- admin mode (owner only: open ...#admin once) ----------
+  const ADMIN = "ports.admin";
+  try {
+    if (location.hash === "#admin") localStorage.setItem(ADMIN, "1");
+    if (location.hash === "#logout") localStorage.removeItem(ADMIN);
+    if (location.hash === "#admin" || location.hash === "#logout")
+      history.replaceState(null, "", location.pathname + location.search);
+  } catch (e) {}
+  let isAdmin = false;
+  try { isAdmin = localStorage.getItem(ADMIN) === "1"; } catch (e) {}
+  $("add").hidden = !isAdmin;
+
+  // ---------- data ----------
+  function all() {
+    const listed = (window.PORTS || []).map(p => ({ ...p }));
+    const byFolder = new Map(listed.filter(p => p.folder).map(p => [p.folder, p]));
+    // folders found automatically: ports.js entry wins, missing fields filled from game.json
+    discovered.forEach(d => {
+      const ex = byFolder.get(d.folder);
+      if (ex) { for (const k in d) if (ex[k] === undefined || ex[k] === "") ex[k] = d[k]; }
+      else listed.push(d);
+    });
+    if (isAdmin) local.forEach(p => listed.push({ ...p }));
+    return listed;
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    const list = all().filter(p => {
+      if (state.featured && !p.featured) return false;
+      if (!q) return true;
+      return (p.title || "").toLowerCase().includes(q) || (p.porter || "").toLowerCase().includes(q);
+    });
+    const cmp = {
+      featured: (a, b) => (!!b.featured - !!a.featured) || (b.added || "").localeCompare(a.added || ""),
+      newest: (a, b) => (b.added || "").localeCompare(a.added || ""),
+      az: (a, b) => (a.title || "").localeCompare(b.title || ""),
+      porter: (a, b) => (a.porter || "").localeCompare(b.porter || "") || (a.title || "").localeCompare(b.title || "")
+    }[state.sort];
+    return list.sort(cmp);
+  }
+
+  const gameBase = f => GAMES_DIR + "/" + encodeURIComponent(f) + "/";
+  const gameUrl = p => gameBase(p.folder) + (p.entry || "index.html");
+
+  // ---------- auto-discovery of games/<folder> via GitHub API ----------
+  function repoInfo() {
+    const s = window.SITE || {};
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    const owner = s.owner || (m && m[1]);
+    const seg = location.pathname.split("/").filter(Boolean)[0];
+    const repo = s.repo || (m ? (seg && !/\.html?$/i.test(seg) ? seg : owner + ".github.io") : null);
+    return owner && repo ? { owner, repo, branch: s.branch || "" } : null;
+  }
+
+  async function discover() {
+    const info = repoInfo();
+    if (!info) return;
+    const key = "ports.dir." + info.owner + "/" + info.repo;
+    let dirs = null;
+    try {
+      const c = JSON.parse(sessionStorage.getItem(key) || "null");
+      if (c && Date.now() - c.t < 5 * 60 * 1000) dirs = c.d;
+    } catch (e) {}
+    if (!dirs) {
+      try {
+        const url = "https://api.github.com/repos/" + info.owner + "/" + info.repo + "/contents/" + GAMES_DIR +
+                    (info.branch ? "?ref=" + info.branch : "");
+        const r = await fetch(url);
+        if (!r.ok) return;
+        const j = await r.json();
+        dirs = j.filter(x => x.type === "dir").map(x => x.name);
+        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: dirs })); } catch (e) {}
+      } catch (e) { return; }
+    }
+    const metas = await Promise.all(dirs.map(async f => {
+      let meta = {};
+      try {
+        const r = await fetch(gameBase(f) + "game.json", { cache: "no-cache" });
+        if (r.ok) meta = await r.json();
+      } catch (e) {}
+      return { title: f, porter: "", featured: true, ...meta, folder: f };
+    }));
+    discovered = metas;
+    render();
+    routeFromHash();
+  }
+
+  // ---------- cards ----------
+  function covers(p) {
+    if (p.image) return [p.image];
+    if (p.folder) return COVERS.map(c => gameBase(p.folder) + c);
+    return [];
+  }
+
+  function card(p) {
+    const playable = !!p.folder;
+    const hasInfo = !!p.info;
+    const tag = playable || hasInfo ? "button" : (p.url ? "a" : "div");
+    const el = document.createElement(tag);
+    el.className = "card" + (tag !== "div" ? " click" : "");
+    if (tag === "a") { el.href = p.url; el.target = "_blank"; el.rel = "noopener"; }
+    if (tag === "button") {
+      el.type = "button";
+      el.addEventListener("click", () => playable ? openGame(p) : openInfo(p));
+    }
+
+    const thumb = document.createElement("div");
+    thumb.className = "thumb";
+    const fallback = () => { thumb.innerHTML = ""; const s = document.createElement("span"); s.textContent = p.title; thumb.appendChild(s); };
+    const list = covers(p);
+    const tryNext = i => {
+      if (i >= list.length) return fallback();
+      const img = new Image();
+      img.alt = ""; img.loading = "lazy";
+      img.onerror = () => tryNext(i + 1);
+      img.src = list[i];
+      thumb.innerHTML = ""; thumb.appendChild(img);
+    };
+    tryNext(0);
+
+    const name = document.createElement("div");
+    name.className = "name"; name.textContent = p.title;
+    const sub = document.createElement("div");
+    sub.className = "sub";
+    sub.textContent = p.porter ? "port by " + p.porter : (hasInfo ? "click for more info" : (playable ? "click to play" : ""));
+    el.append(thumb, name, sub);
+    return el;
+  }
+
+  function render() {
+    const list = filtered();
+    const grid = $("grid");
+    grid.innerHTML = "";
+    list.slice(0, state.shown).forEach(p => grid.appendChild(card(p)));
+    if (!list.length) {
+      const e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = state.q ? "No ports match your search." : "No ports yet. Put a game folder in games/.";
+      grid.appendChild(e);
+    }
+    $("count").textContent = Math.min(state.shown, list.length) + " of " + list.length;
+    $("more").hidden = list.length <= state.shown;
+    $("f-all").classList.toggle("on", !state.featured);
+    $("f-feat").classList.toggle("on", state.featured);
+    $("reset").hidden = !(isAdmin && local.length);
+  }
+
+  // ---------- player ----------
+  let current = null;
+  function openGame(p, fromHash) {
+    current = p;
+    $("p-title").textContent = p.title;
+    $("p-tab").href = gameUrl(p);
+    $("frame").src = gameUrl(p);
+    $("player").hidden = false;
+    document.body.style.overflow = "hidden";
+    if (!fromHash) { try { history.pushState(null, "", "#play-" + encodeURIComponent(p.folder)); } catch (e) {} }
+    setTimeout(() => $("frame").focus(), 50);
+  }
+  function closeGame(fromHash) {
+    if (!current) return;
+    current = null;
+    $("frame").src = "about:blank";
+    $("player").hidden = true;
+    document.body.style.overflow = "";
+    if (!fromHash && location.hash.startsWith("#play-")) history.back();
+  }
+  function routeFromHash() {
+    const m = location.hash.match(/^#play-(.+)$/);
+    if (!m) { closeGame(true); return; }
+    const f = decodeURIComponent(m[1]);
+    if (current && current.folder === f) return;
+    const p = all().find(x => x.folder === f);
+    if (p) openGame(p, true);
+  }
+  window.addEventListener("hashchange", routeFromHash);
+  $("p-back").onclick = () => closeGame(false);
+  $("p-full").onclick = () => { const f = $("frame"); (f.requestFullscreen || f.webkitRequestFullscreen || (() => {})).call(f); };
+
+  // ---------- info dialog ----------
+  function openInfo(p) {
+    $("info-title").textContent = p.title;
+    $("info-porter").textContent = p.porter ? "port by " + p.porter : "";
+    $("info-body").textContent = p.info || "";
+    const a = $("info-link");
+    a.hidden = !p.url;
+    if (p.url) a.href = p.url;
+    $("info").showModal();
+  }
+
+  // ---------- controls ----------
+  $("search").addEventListener("input", e => { state.q = e.target.value; state.shown = PAGE; render(); });
+  $("f-all").onclick = () => { state.featured = false; state.shown = PAGE; render(); };
+  $("f-feat").onclick = () => { state.featured = true; state.shown = PAGE; render(); };
+  $("sort").onchange = e => { state.sort = e.target.value; render(); };
+  $("more").onclick = () => { state.shown += PAGE; render(); };
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && !current && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      e.preventDefault(); $("search").focus();
+    }
+  });
+  document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+
+  // ---------- add port (admin) ----------
+  const form = $("addForm");
+  function readForm() {
+    const f = new FormData(form);
+    const p = {
+      title: (f.get("title") || "").trim(),
+      folder: (f.get("folder") || "").trim(),
+      porter: (f.get("porter") || "").trim(),
+      image: (f.get("image") || "").trim(),
+      url: (f.get("url") || "").trim(),
+      featured: !!f.get("featured"),
+      added: new Date().toISOString().slice(0, 10)
+    };
+    const info = (f.get("info") || "").trim();
+    if (info) p.info = info;
+    return p;
+  }
+  const q = s => JSON.stringify(s);
+  function snippet(p) {
+    const lines = ["  {", "    title: " + q(p.title) + ","];
+    if (p.folder) lines.push("    folder: " + q(p.folder) + ",");
+    lines.push("    porter: " + q(p.porter) + ",");
+    if (p.image) lines.push("    image: " + q(p.image) + ",");
+    if (p.url) lines.push("    url: " + q(p.url) + ",");
+    lines.push("    featured: " + p.featured + ",");
+    if (p.info) lines.push("    info: " + q(p.info) + ",");
+    lines.push("    added: " + q(p.added), "  },");
+    return lines.join("\n");
+  }
+  function updateSnippet() { $("snippet").textContent = snippet(readForm()); }
+  form.addEventListener("input", updateSnippet);
+  $("add").onclick = () => { form.reset(); updateSnippet(); $("addDlg").showModal(); };
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText($("snippet").textContent); $("copy").textContent = "copied"; }
+    catch (e) { $("copy").textContent = "select and copy manually"; }
+    setTimeout(() => $("copy").textContent = "copy code", 1500);
+  };
+  $("save").onclick = () => {
+    if (!form.reportValidity()) return;
+    local.push(readForm());
+    try { localStorage.setItem(LS, JSON.stringify(local)); } catch (e) {}
+    state.featured = false; state.q = ""; $("search").value = "";
+    $("addDlg").close(); render();
+  };
+  $("reset").onclick = () => {
+    if (!confirm("Remove ports added in this browser?")) return;
+    local = []; try { localStorage.removeItem(LS); } catch (e) {}
+    render();
+  };
+
+  updateSnippet();
+  render();
+  routeFromHash();
+  discover();
+})();
+</script>
+</body>
+</html>
