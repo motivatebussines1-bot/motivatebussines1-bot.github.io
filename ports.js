@@ -1,46 +1,77 @@
 // =====================================================
-//  JAK DODAĆ GRĘ
+//  HOW TO ADD A GAME
 //
-//  1. Wrzuć folder gry do folderu  games/  w repo, np.
+//  1. Put the game folder inside the  games/  folder of your repo:
 //        games/opendoctrine/index.html
-//        games/opendoctrine/...reszta plików gry
-//     Strona sama wykryje każdy folder w games/ i uruchomi
-//     games/NAZWA/index.html w ramce (iframe).
+//        games/opendoctrine/...rest of the game files
+//     The site detects every folder in games/ automatically and
+//     runs games/NAME/index.html inside an iframe.
 //
-//  2. (opcjonalnie) Dodaj do folderu gry plik game.json z danymi:
-//        { "title": "Open Doctrine", "porter": "ty", "featured": true }
-//     oraz obrazek cover.png (okładka kafelka).
+//  2. Add a block below (copy one { ... } and change it):
 //
-//  3. (opcjonalnie) Albo opisz grę tutaj, w ports.js:
-//
-//  title     - nazwa gry
-//  folder    - nazwa folderu w games/ (gra odpala się w iframe)
-//  entry     - plik startowy, jeśli inny niż index.html
-//  porter    - kto zrobił port
-//  image     - okładka (domyślnie games/FOLDER/cover.png)
-//  url       - zewnętrzny link (gdy gra nie ma folderu)
-//  featured  - true = filtr "featured" i wyższa pozycja
-//  info      - opis w okienku "click for more info"
-//  added     - data RRRR-MM-DD (sortowanie "newest")
+//  title     - game name
+//  folder    - folder name inside games/ (must match exactly)
+//  entry     - start file if it is not index.html
+//  porter    - who made the port (shown as "port by ...")
+//  image     - cover image (default: games/FOLDER/cover.png/.jpg/.webp)
+//  url       - external link (for entries without a folder)
+//  featured  - true = shown in the "featured" filter and sorted higher
+//  info      - text for the "click for more info" popup
+//  added     - date YYYY-MM-DD (used by the "newest" sort)
 // =====================================================
 
-// Wykrywanie folderów działa samo na adresach *.github.io.
-// Jeśli używasz własnej domeny, odkomentuj i uzupełnij:
-// window.SITE = { owner: "TWOJ-LOGIN", repo: "NAZWA-REPO", branch: "main" };
+// Folder detection works automatically on *.github.io addresses.
+// If you use a custom domain, uncomment and fill this in:
+// window.SITE = { owner: "YOUR-USERNAME", repo: "YOUR-REPO", branch: "main" };
 
 window.PORTS = [
+  {
+    title: "Five Nights at Freddy's",
+    folder: "fnaf1",
+    porter: "",
+    featured: true,
+    added: "2026-12-20"
+  },
+  {
+    title: "Five Nights at Freddy's 2",
+    folder: "fnaf2",
+    porter: "",
+    featured: true,
+    added: "2026-12-19"
+  },
+  {
+    title: "Five Nights at Freddy's 3",
+    folder: "fnaf3",
+    porter: "",
+    featured: true,
+    added: "2026-12-18"
+  },
+  {
+    title: "Five Nights at Freddy's 4",
+    folder: "fnaf4",
+    porter: "",
+    featured: true,
+    added: "2026-12-17"
+  },
+  {
+    title: "Forager",
+    folder: "forager",
+    porter: "",
+    featured: true,
+    added: "2026-12-16"
+  },
+  {
+    title: "Genomeia",
+    folder: "genomeia",
+    porter: "",
+    featured: true,
+    added: "2026-12-15"
+  },
   {
     title: "Open Doctrine",
     folder: "opendoctrine",
     porter: "",
-    featured: false,
-    added: "2026-12-20"
-  },
-    {
-    title: "Genomeia",
-    folder: "genomeia",
-    porter: "",
-    featured: false,
-    added: "2026-12-20"
+    featured: true,
+    added: "2026-12-14"
   }
 ];
