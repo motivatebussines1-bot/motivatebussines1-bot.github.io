@@ -1,0 +1,149 @@
+i:b:/assets.txt:3612:1
+i:b:/body-export.txt:2032:1
+i:b:/button.png:353:1
+i:b:/fonts/GenomeiaSans.ttf:2161948:1
+i:b:/fonts/OFL.txt:4697:1
+i:b:/fonts/Roboto-Regular.ttf:146004:1
+i:b:/genomes/Antestor.genome:4304:1
+i:b:/genomes/Burdock leaf.genome:516809:1
+i:b:/genomes/Controlled Glist.genome:130132:1
+i:b:/genomes/Controlled Spider Agile WASD12.genome:119785:1
+i:b:/genomes/Controlled Spider Fast WASD12.genome:119784:1
+i:b:/genomes/Controlled Spider WASD12.genome:119779:1
+i:b:/genomes/Fish Snake WASD.genome:58983:1
+i:b:/genomes/Hydrofin.genome:63274:1
+i:b:/genomes/Hypha.genome:1342:1
+i:b:/genomes/Inchworm.genome:32380:1
+i:b:/genomes/Jellyfish WASD.genome:160955:1
+i:b:/genomes/Motor Worm WASD.genome:63998:1
+i:b:/genomes/Octopod.genome:140065:1
+i:b:/genomes/PrimitiveAlgae.genome:3920:1
+i:b:/genomes/Tardigrade.genome:16326:1
+i:b:/genomes/TorrentLarva.genome:39327:1
+i:b:/genomes/WaterBoatman.genome:57042:1
+i:b:/genomes/Whirligig.genome:59721:1
+i:b:/levels-builtin/Bone.json:12890:1
+i:b:/levels-builtin/Chameleon.json:35471:1
+i:b:/levels-builtin/Controller.json:14115:1
+i:b:/levels-builtin/Excreta.json:13609:1
+i:b:/levels-builtin/Eyes.json:29920:1
+i:b:/levels-builtin/Fat.json:13858:1
+i:b:/levels-builtin/Formulas Memory.json:9208:1
+i:b:/levels-builtin/Formulas Power.json:8937:1
+i:b:/levels-builtin/Formulas Random.json:9983:1
+i:b:/levels-builtin/Formulas Smooth.json:9294:1
+i:b:/levels-builtin/Formulas Thresholds.json:9900:1
+i:b:/levels-builtin/Formulas TimePulse.json:10017:1
+i:b:/levels-builtin/Leaf.json:1260:1
+i:b:/levels-builtin/Muscles.json:31725:1
+i:b:/levels-builtin/Neuron.json:4827:1
+i:b:/levels-builtin/Pheromones.json:11268:1
+i:b:/levels-builtin/Producer.json:14052:1
+i:b:/levels-builtin/Pumper.json:13833:1
+i:b:/levels-builtin/Punisher.json:13873:1
+i:b:/levels-builtin/Sucker.json:13963:1
+i:b:/levels-builtin/SuctionCup.json:9551:1
+i:b:/levels-builtin/Synapse.json:13515:1
+i:b:/levels-builtin/Tail.json:23948:1
+i:b:/levels-builtin/TouchTrigger.json:30149:1
+i:b:/levels-builtin/Zygote.json:13486:1
+i:b:/menu/scene.map:468664:1
+i:b:/microscope/runtime/inclusions.rgba.gz:1328757:1
+i:b:/microscope/runtime/noise.rgba.gz:33335:1
+i:b:/microscope/runtime/pipeline.json:37236:1
+i:b:/microscope/runtime/suspension.rgba.gz:3151422:1
+i:b:/ost/track5.ogg:2300748:1
+i:b:/shaders/common/fullscreen.vert:151:1
+i:b:/shaders/debug_view/area.frag:219:1
+i:b:/shaders/debug_view/area.vert:531:1
+i:b:/shaders/debug_view/cell.vert:6908:1
+i:b:/shaders/debug_view/cell_common.glsl:44420:1
+i:b:/shaders/debug_view/cell_edge.frag:8017:1
+i:b:/shaders/debug_view/cell_fill.frag:3189:1
+i:b:/shaders/debug_view/cell_look.glsl:3665:1
+i:b:/shaders/debug_view/composite.frag:1473:1
+i:b:/shaders/debug_view/debug_color.glsl:2752:1
+i:b:/shaders/debug_view/overlay.frag:12027:1
+i:b:/shaders/debug_view/overlay.vert:4882:1
+i:b:/shaders/debug_view/overlay_common.glsl:3757:1
+i:b:/shaders/debug_view/pheromone.frag:745:1
+i:b:/shaders/debug_view/pheromone.vert:1957:1
+i:b:/shaders/menu/background.frag:490:1
+i:b:/shaders/microscope/fs_gpu_data.frag:1771:1
+i:b:/shaders/microscope/fs_optical_work.frag:109:1
+i:b:/shaders/microscope/fs_tissue_springs.frag:121:1
+i:b:/shaders/microscope/runtime/accumulate.frag:825:1
+i:b:/shaders/microscope/runtime/blur.frag:1002:1
+i:b:/shaders/microscope/runtime/camera.frag:6157:1
+i:b:/shaders/microscope/runtime/cell.vert:411:1
+i:b:/shaders/microscope/runtime/compose.frag:4521:1
+i:b:/shaders/microscope/runtime/fullscreen.vert:121:1
+i:b:/shaders/microscope/runtime/lens.frag:4292:1
+i:b:/shaders/microscope/runtime/material.frag:12995:1
+i:b:/shaders/microscope/runtime/resolve.frag:3407:1
+i:b:/shaders/microscope/vs_gpu_data.vert:494:1
+i:b:/shaders/microscope/vs_gpu_full.vert:156:1
+i:b:/shaders/microscope/vs_optical_work.vert:483:1
+i:b:/shaders/microscope/vs_tissue_springs.vert:494:1
+i:b:/shaders/nostalgic/count.frag:897:1
+i:b:/shaders/nostalgic/nostalgic.frag:2628:1
+i:b:/shaders/nostalgic/nostalgic.vert:3435:1
+i:b:/shaders/nostalgic/plane.frag:389:1
+i:b:/shaders/nostalgic/plane.vert:617:1
+i:b:/shaders/nostalgic/present.frag:748:1
+i:b:/sounds/pik1.mp3:4363:1
+i:b:/sounds/pik2.mp3:7051:1
+i:b:/sounds/pik3.mp3:7819:1
+i:b:/sounds/pik4.mp3:8203:1
+i:b:/sounds/pik5.mp3:6283:1
+i:b:/ui/community/discord.png:9204:1
+i:b:/ui/community/SOURCES.md:678:1
+i:b:/ui/community/telegram.png:15031:1
+i:b:/ui/i18n/MyBundle.properties:82169:1
+i:b:/ui/i18n/MyBundle_de.properties:91856:1
+i:b:/ui/i18n/MyBundle_es.properties:87986:1
+i:b:/ui/i18n/MyBundle_fr.properties:95121:1
+i:b:/ui/i18n/MyBundle_id.properties:83343:1
+i:b:/ui/i18n/MyBundle_it.properties:90021:1
+i:b:/ui/i18n/MyBundle_ja.properties:104958:1
+i:b:/ui/i18n/MyBundle_ko.properties:94977:1
+i:b:/ui/i18n/MyBundle_pl.properties:87571:1
+i:b:/ui/i18n/MyBundle_pt.properties:88751:1
+i:b:/ui/i18n/MyBundle_ru.properties:126608:1
+i:b:/ui/i18n/MyBundle_sah.properties:135625:1
+i:b:/ui/i18n/MyBundle_tr.properties:88171:1
+i:b:/ui/i18n/MyBundle_vi.properties:100415:1
+i:b:/ui/i18n/MyBundle_zh.properties:80533:1
+i:b:/ui/ton-qr.png:77782:1
+i:b:/ui/trc-20-qr.png:69891:1
+c:b:/com/kotcrab/vis/ui/skin/x1/uiskin.atlas:11264:1
+c:b:/com/kotcrab/vis/ui/skin/x1/uiskin.json:15340:1
+c:b:/com/kotcrab/vis/ui/skin/x1/uiskin.png:67925:1
+c:b:/com/kotcrab/vis/ui/skin/x1/default.fnt:36596:1
+c:b:/com/kotcrab/vis/ui/skin/x1/font-small.fnt:58927:1
+c:b:/com/kotcrab/vis/ui/skin/x2/uiskin.atlas:11370:1
+c:b:/com/kotcrab/vis/ui/skin/x2/uiskin.json:15340:1
+c:b:/com/kotcrab/vis/ui/skin/x2/uiskin.png:168559:1
+c:b:/com/kotcrab/vis/ui/skin/x2/default.fnt:102682:1
+c:b:/com/kotcrab/vis/ui/skin/x2/font-small.fnt:72431:1
+c:b:/com/kotcrab/vis/ui/widget/color/internal/checkerboard.frag:536:1
+c:b:/com/kotcrab/vis/ui/widget/color/internal/rgb.frag:579:1
+c:b:/com/kotcrab/vis/ui/widget/color/internal/default.vert:271:1
+c:b:/com/kotcrab/vis/ui/widget/color/internal/hsv.frag:723:1
+c:b:/com/kotcrab/vis/ui/widget/color/internal/verticalBar.frag:386:1
+c:b:/com/kotcrab/vis/ui/widget/color/internal/palette.frag:420:1
+c:b:/com/kotcrab/vis/ui/i18n/ButtonBar.properties:744:1
+c:b:/com/kotcrab/vis/ui/i18n/ColorPicker.properties:674:1
+c:b:/com/kotcrab/vis/ui/i18n/Common.properties:657:1
+c:b:/com/kotcrab/vis/ui/i18n/Dialogs.properties:681:1
+c:b:/com/kotcrab/vis/ui/i18n/FileChooser.properties:2713:1
+c:b:/com/kotcrab/vis/ui/i18n/TabbedPane.properties:677:1
+c:b:/webapp/WEB-INF/web.xml:283:1
+c:b:/com/badlogic/gdx/utils/lsans-15.fnt:17711:1
+c:b:/com/badlogic/gdx/utils/lsans-15.png:10270:1
+c:b:/com/badlogic/gdx/graphics/g3d/particles/particles.fragment.glsl:820:1
+c:b:/com/badlogic/gdx/graphics/g3d/particles/particles.vertex.glsl:2886:1
+c:b:/com/badlogic/gdx/graphics/g3d/shaders/default.fragment.glsl:5874:1
+c:b:/com/badlogic/gdx/graphics/g3d/shaders/default.vertex.glsl:9096:1
+c:b:/com/badlogic/gdx/graphics/g3d/shaders/depth.fragment.glsl:869:1
+c:b:/com/badlogic/gdx/graphics/g3d/shaders/depth.vertex.glsl:2931:1
